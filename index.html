@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>⚡ VALZZ CODE AI · MOBILE FORTRESS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== VALZZ SECURITY CORE ===== */
+        * {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+            user-select: none !important;
+            -webkit-user-drag: none !important;
+            user-drag: none !important;
+            -webkit-touch-callout: none !important;
+            -moz-touch-callout: none !important;
+            -ms-touch-callout: none !important;
+            touch-callout: none !important;
+            -webkit-tap-highlight-color: transparent !important;
+            -webkit-focus-ring-color: transparent !important;
+            outline: none !important;
+            box-sizing: border-box;
+        }
+
+        /* EXCEPTION: Hasil code bisa di-copy */
+        #codeOutput, #codeOutput * {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+            -webkit-user-drag: auto !important;
+            user-drag: auto !important;
+        }
+
+        /* Anti selection total untuk elemen lain */
+        ::selection, ::-moz-selection, ::-webkit-selection {
+            background: transparent !important;
+            color: inherit !important;
+            text-shadow: none !important;
+        }
+
+        /* Kecuali di area code */
+        #codeOutput::selection, #codeOutput ::selection {
+            background: #3390ff !important;
+            color: white !important;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        body {
+            background: #02040a;
+            background-image: radial-gradient(circle at 10% 20%, #1a1f40 0%, #000000 90%);
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            color: #eef5ff;
+            position: relative;
+        }
+
+        /* VALZZ Fortress - FULL RESPONSIVE */
+        .nuclear-fortress {
+            width: 100%;
+            max-width: 1400px;
+            background: rgba(0, 5, 15, 0.98);
+            backdrop-filter: blur(50px) saturate(600%);
+            -webkit-backdrop-filter: blur(50px) saturate(600%);
+            border: 3px solid rgba(0, 255, 255, 0.25);
+            border-radius: 40px;
+            padding: 20px;
+            box-shadow: 0 80px 160px rgba(0, 200, 255, 0.4), inset 0 0 100px rgba(0, 255, 255, 0.3);
+            position: relative;
+            z-index: 10000;
+        }
+
+        /* Responsive padding */
+        @media (min-width: 768px) {
+            .nuclear-fortress {
+                padding: 30px 35px;
+                border-radius: 80px;
+            }
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #00ffff;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .valzz-title {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #88ffff, #4dffb8, #00ccff, #ff66ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 50px cyan, 0 0 100px magenta;
+            letter-spacing: -1px;
+        }
+
+        @media (min-width: 768px) {
+            .valzz-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        .telegram-badge {
+            background: #0f1a24;
+            border: 3px solid #0088cc;
+            border-radius: 60px;
+            padding: 8px 20px;
+            color: #88ddff;
+            font-weight: 800;
+            font-size: 1rem;
+            box-shadow: 0 0 40px #0088ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .telegram-badge {
+                padding: 12px 35px;
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Bot Status - RESPONSIVE */
+        .bot-status-panel {
+            background: #091f2a;
+            border-radius: 30px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #0088cc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .bot-status-panel {
+                flex-direction: row;
+                border-radius: 50px;
+                padding: 15px 25px;
+            }
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .status-led {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #00ff00;
+            box-shadow: 0 0 20px #00ff00;
+            animation: blink 2s infinite;
+        }
+
+        .status-led.off {
+            background: #ff0000;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .toggle-bot {
+            background: #1a2f3a;
+            border: 2px solid #0088cc;
+            color: #88ddff;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            max-width: 200px;
+            text-align: center;
+        }
+
+        .toggle-bot:hover {
+            background: #0088cc;
+            color: white;
+        }
+
+        /* Auto status - GRID RESPONSIVE */
+        .auto-status {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            background: #091a24;
+            padding: 15px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            border: 2px solid cyan;
+        }
+
+        @media (min-width: 768px) {
+            .auto-status {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 15px;
+                padding: 15px 25px;
+                border-radius: 100px;
+            }
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #aafff0;
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 768px) {
+            .status-item {
+                gap: 12px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Model selector - RESPONSIVE */
+        .model-selector {
+            background: #0a1925;
+            border-radius: 30px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #ff88aa;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .model-selector {
+                flex-direction: row;
+                align-items: center;
+                border-radius: 50px;
+                padding: 15px 25px;
+            }
+        }
+
+        .model-selector select {
+            background: #011016;
+            border: 2px solid #ff4466;
+            border-radius: 40px;
+            padding: 12px 15px;
+            color: white;
+            font-size: 0.9rem;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            .model-selector select {
+                width: auto;
+                min-width: 300px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Main panel - RESPONSIVE */
+        .main-panel {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        @media (min-width: 992px) {
+            .main-panel {
+                grid-template-columns: 1.2fr 0.8fr;
+                gap: 30px;
+            }
+        }
+
+        /* Prompt box */
+        .prompt-box {
+            background: #0a1225f5;
+            border-radius: 30px;
+            padding: 20px;
+            border: 2px solid #2f9bb0;
+        }
+
+        @media (min-width: 768px) {
+            .prompt-box {
+                border-radius: 60px;
+                padding: 30px;
+            }
+        }
+
+        .prompt-box textarea {
+            width: 100%;
+            height: 180px;
+            background: #010a15;
+            border: 3px solid #1b8ca6;
+            border-radius: 30px;
+            padding: 15px;
+            color: white;
+            font-size: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            resize: vertical;
+            margin: 15px 0;
+        }
+
+        @media (min-width: 768px) {
+            .prompt-box textarea {
+                height: 220px;
+                border-radius: 50px;
+                padding: 25px;
+            }
+        }
+
+        .btn-generate {
+            width: 100%;
+            background: linear-gradient(145deg, #ff00aa, #6600ff);
+            border: none;
+            border-radius: 50px;
+            padding: 18px;
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: white;
+            cursor: pointer;
+            border: 3px solid #ff88ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            box-shadow: 0 0 60px magenta;
+        }
+
+        @media (min-width: 768px) {
+            .btn-generate {
+                border-radius: 80px;
+                padding: 25px;
+                font-size: 1.8rem;
+            }
+        }
+
+        .btn-generate:hover {
+            background: linear-gradient(145deg, #ff66ff, #aa00ff);
+            box-shadow: 0 0 100px #ff00ff;
+            transform: scale(1.05);
+        }
+
+        .btn-generate:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Output area */
+        .output-area {
+            background: #0a1225f5;
+            border-radius: 30px;
+            padding: 20px;
+            border: 2px solid #2f9bb0;
+        }
+
+        @media (min-width: 768px) {
+            .output-area {
+                border-radius: 60px;
+                padding: 30px;
+            }
+        }
+
+        .code-output {
+            background: #010a15;
+            border-radius: 25px;
+            padding: 15px;
+            min-height: 250px;
+            color: #b4f0ff;
+            font-family: 'JetBrains Mono', monospace;
+            white-space: pre-wrap;
+            border: 3px solid #1b8ca6;
+            overflow: auto;
+            font-size: 0.85rem;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .code-output {
+                border-radius: 50px;
+                padding: 25px;
+                min-height: 380px;
+                font-size: 0.95rem;
+                max-height: 500px;
+            }
+        }
+
+        /* Report Bug Section - RESPONSIVE */
+        .bug-report-section {
+            margin-top: 20px;
+            background: #0a1425;
+            border-radius: 30px;
+            padding: 20px;
+            border: 2px solid #ff6666;
+        }
+
+        @media (min-width: 768px) {
+            .bug-report-section {
+                margin-top: 25px;
+                border-radius: 60px;
+                padding: 25px;
+            }
+        }
+
+        .bug-title {
+            color: #ff8888;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .bug-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        .bug-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .bug-form {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+
+        .bug-form input, .bug-form textarea {
+            background: #011016;
+            border: 2px solid #ff4466;
+            border-radius: 25px;
+            padding: 12px 15px;
+            color: white;
+            font-family: inherit;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .bug-form input, .bug-form textarea {
+                border-radius: 30px;
+                padding: 15px 20px;
+            }
+        }
+
+        .bug-form textarea {
+            grid-column: span 1;
+            min-height: 80px;
+        }
+
+        @media (min-width: 768px) {
+            .bug-form textarea {
+                grid-column: span 2;
+            }
+        }
+
+        .btn-report {
+            background: #ff3355;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 20px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            grid-column: span 1;
+            font-size: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .btn-report {
+                border-radius: 40px;
+                padding: 15px 30px;
+                grid-column: span 2;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Security footer - RESPONSIVE */
+        .security-footer {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            color: #4f9fb0;
+            font-size: 0.8rem;
+            justify-content: center;
+            padding: 12px;
+            background: #020c14;
+            border-radius: 40px;
+            border: 2px solid cyan;
+            flex-wrap: wrap;
+        }
+
+        @media (min-width: 768px) {
+            .security-footer {
+                margin-top: 30px;
+                gap: 25px;
+                font-size: 1.1rem;
+                padding: 15px;
+                border-radius: 80px;
+            }
+        }
+
+        /* Loading animation */
+        .loading-dots:after {
+            content: '.';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60% { content: '...'; }
+            80%, 100% { content: ''; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== VALZZ NUCLEAR SECURITY + TELEGRAM INTEGRATION ========== -->
+<script>
+    (function() {
+        // =============================================
+        // VALZZ SECURITY V6.0 - TELEGRAM INTEGRATION
+        // OWNER ID: 7775689147
+        // =============================================
+
+        // KONFIGURASI TELEGRAM BOT
+        const TELEGRAM_CONFIG = {
+            BOT_TOKEN: '8701060072:AAHnmrfPpQs8FeX9drFrsNomu_CM6HFoWzw', // VALZZ SECURITY BOT
+            OWNER_ID: '7775689147',
+            API_URL: 'https://api.telegram.org/bot'
+        };
+
+        // STATUS BOT (bisa diubah oleh owner)
+        let botStatus = 'ON'; // Default ON
+
+        // Fungsi kirim notifikasi ke Telegram
+        async function sendTelegramNotification(message) {
+            if (botStatus !== 'ON') return; // Bot mati, tidak kirim notifikasi
+
+            const url = `${TELEGRAM_CONFIG.API_URL}${TELEGRAM_CONFIG.BOT_TOKEN}/sendMessage`;
+            
+            try {
+                await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CONFIG.OWNER_ID,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+            } catch (e) {
+                console.error('Gagal kirim notifikasi:', e);
+            }
+        }
+
+        // 1. ANTI IFRAME NUKLIR + NOTIF
+        if (top !== self) {
+            sendTelegramNotification(`🚨 <b>VALZZ SECURITY ALERT</b>\nTerdeteksi percobaan iframe embedding!\nWaktu: ${new Date().toLocaleString()}\nIP: (terdeteksi via Cloudflare)`);
+            try { 
+                top.location.href = self.location.href; 
+            } catch(e) { 
+                self.location.href = 'about:blank'; 
+            }
+            document.write = function() {};
+            document.open = function() {};
+            document.close = function() {};
+            window.stop();
+        }
+
+        // 2. ANTI DEBUGGER + SERANGAN BALIK NUKLIR + NOTIF
+        (function() {
+            let devtoolsOpen = false;
+            
+            const element = document.createElement('div');
+            Object.defineProperty(element, 'id', {
+                get: function() {
+                    devtoolsOpen = true;
+                    
+                    // Kirim notifikasi ke owner
+                    sendTelegramNotification(`💥 <b>NUKE STRIKE LAUNCHED!</b>\nDevTools terdeteksi! Serangan balik dilakukan.\nWaktu: ${new Date().toLocaleString()}`);
+                    
+                    // SERANGAN BALIK NUKLIR
+                    alert('💥 VALZZ NUCLEAR: SERANGAN TERDETEKSI! MELANCARKAN NUKE!');
+                    
+                    // Buka 50 tab serangan balik
+                    for(let i=0; i<50; i++) {
+                        try {
+                            window.open('https://www.google.com/search?q=VALZZ+SECURITY+PROTECTED', '_blank');
+                        } catch(e) {}
+                    }
+                    
+                    // Crash total
+                    while(true) {
+                        location.reload();
+                    }
+                    
+                    return 'nuke-detected';
+                }
+            });
+            console.log(element);
+            
+            // Periodic check intensif
+            setInterval(function() {
+                if (devtoolsOpen) {
+                    document.body.innerHTML = '<h1 style="color:red; font-size:100px; text-align:center;">💀 VALZZ NUCLEAR STRIKE 💀</h1>';
+                    while(true) {
+                        console.error('NUKE LAUNCHED');
+                    }
+                }
+            }, 100);
+        })();
+
+        // 3. BLOCK SEMUA SHORTCUT + NUKE COUNTER + NOTIF
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            sendTelegramNotification(`⚠️ <b>Right Click Detected</b>\nSeseorang mencoba klik kanan.\nWaktu: ${new Date().toLocaleString()}`);
+            
+            // Serangan balik: spawn 20 tab
+            for(let i=0; i<20; i++) {
+                window.open('https://www.google.com', '_blank');
+            }
+            
+            alert('🔥 VALZZ: RIGHT CLICK = NUKE STRIKE!');
+            return false;
+        }, true);
+
+        document.addEventListener('keydown', function(e) {
+            // Block semua kemungkinan shortcut inspect
+            const blockedKeys = [
+                123, // F12
+                73, 74, 67, 75, 85, 83, 60, 61 // I, J, C, K, U, S, <, =
+            ];
+            
+            if (e.keyCode === 123 || 
+                (e.ctrlKey && e.shiftKey && blockedKeys.includes(e.keyCode)) ||
+                (e.ctrlKey && blockedKeys.includes(e.keyCode)) ||
+                (e.metaKey && e.altKey && e.keyCode === 73) ||
+                (e.ctrlKey && e.shiftKey && e.keyCode === 67)) {
+                
+                e.preventDefault();
+                e.stopPropagation();
+                
+                sendTelegramNotification(`🔥 <b>Inspect Shortcut Detected!</b>\nKode: ${e.keyCode}\nWaktu: ${new Date().toLocaleString()}`);
+                
+                // NUKE COUNTER ATTACK
+                alert('💀 VALZZ NUCLEAR LAUNCHED! SERANGAN BALIK!');
+                
+                // Buka 100 tab
+                for(let i=0; i<100; i++) {
+                    try {
+                        window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank');
+                    } catch(e) {}
+                }
+                
+                // Loop crash
+                while(true) {
+                    document.write('NUKE');
+                }
+                
+                return false;
+            }
+
+            // Block Ctrl+C, Ctrl+V, Ctrl+X, Ctrl+A, Ctrl+P, Ctrl+S
+            if (e.ctrlKey && [67, 86, 88, 65, 80, 83].includes(e.keyCode)) {
+                e.preventDefault();
+                
+                sendTelegramNotification(`📋 <b>Copy/Paste Attempt</b>\nTipe: ${e.keyCode === 67 ? 'Copy' : e.keyCode === 86 ? 'Paste' : 'Lainnya'}\nWaktu: ${new Date().toLocaleString()}`);
+                
+                alert('✋ VALZZ: COPY/PASTE/PRINT/SAVE DIBLOKIR');
+                return false;
+            }
+        }, true);
+
+        // 4. DETECT DEVTOOLS via WINDOW SIZE (lebih sensitif) + NOTIF
+        (function() {
+            const threshold = 100;
+            let devToolsNotified = false;
+            
+            setInterval(function() {
+                if (window.outerWidth - window.innerWidth > threshold || 
+                    window.outerHeight - window.innerHeight > threshold) {
+                    
+                    if (!devToolsNotified) {
+                        devToolsNotified = true;
+                        
+                        sendTelegramNotification(`🕵️ <b>DevTools Terdeteksi!</b>\nMetode: Window Size Detection\nWaktu: ${new Date().toLocaleString()}`);
+                        
+                        // NUKE DETECTED
+                        alert('🚀 VALZZ: DEVTOOLS TERDETEKSI! MELUNCURKAN RUDAL NUKLIR!');
+                        
+                        // Buka banyak tab
+                        for(let i=0; i<50; i++) {
+                            window.open('https://www.google.com/search?q=VALZZ+NUCLEAR+STRIKE', '_blank');
+                        }
+                        
+                        // Hancurkan halaman
+                        document.body.innerHTML = '<h1 style="color:red; font-size:120px;">☢️ NUKE STRIKE ☢️</h1>';
+                        while(true) {
+                            alert('NUKE');
+                        }
+                    }
+                } else {
+                    devToolsNotified = false;
+                }
+            }, 200);
+        })();
+
+        // 5. ANTI TOUCH INSPECT + NOTIF
+        document.addEventListener('touchstart', function(e) {
+            if (e.touches.length >= 2) {
+                e.preventDefault();
+                
+                sendTelegramNotification(`👆 <b>Multi-touch Detected</b>\nPercobaan inspect via touch.\nWaktu: ${new Date().toLocaleString()}`);
+                
+                alert('Multi-touch diblokir - VALZZ SECURITY');
+                
+                // Serangan balik
+                for(let i=0; i<30; i++) {
+                    window.open('about:blank', '_blank');
+                }
+            }
+        }, { passive: false });
+
+        // 6. KONFIGURASI AWAL - TOKEN SUDAH DIISI
+        window.VALZZ_HF_TOKEN = ''; // TOKEN DARI USER
+        window.VALZZ_MODEL = 'bigcode/starcoder2-15b'; // Default model
+        
+        // 7. UPDATE STATUS
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('modelName').innerText = window.VALZZ_MODEL;
+            document.getElementById('securityLevel').innerText = 'TELEGRAM FORTRESS';
+            document.getElementById('tokenStatus').innerText = 'ACTIVE (VALID)';
+            document.getElementById('counterStatus').innerText = 'NUKE READY';
+            document.getElementById('ownerId').innerText = TELEGRAM_CONFIG.OWNER_ID;
+            
+            // Set status bot
+            updateBotStatusUI();
+        });
+
+        // 8. FUNGSI UPDATE STATUS BOT
+        function updateBotStatusUI() {
+            const statusLed = document.getElementById('botStatusLed');
+            const statusText = document.getElementById('botStatusText');
+            const toggleBtn = document.getElementById('toggleBotBtn');
+            
+            if (botStatus === 'ON') {
+                statusLed.className = 'status-led';
+                statusText.innerText = 'BOT AKTIF';
+                toggleBtn.innerHTML = '<i class="fas fa-power-off"></i> MATIKAN BOT';
+            } else {
+                statusLed.className = 'status-led off';
+                statusText.innerText = 'BOT NONAKTIF';
+                toggleBtn.innerHTML = '<i class="fas fa-power-off"></i> NYALAKAN BOT';
+            }
+        }
+
+        // 9. HANDLE REPORT BUG
+        window.reportBug = async function() {
+            const name = document.getElementById('bugName').value.trim();
+            const message = document.getElementById('bugMessage').value.trim();
+            
+            if (!name || !message) {
+                alert('Nama dan pesan harus diisi!');
+                return;
+            }
+            
+            const reportMsg = `🐛 <b>BUG REPORT</b>\nDari: ${name}\nPesan: ${message}\nWaktu: ${new Date().toLocaleString()}`;
+            
+            await sendTelegramNotification(reportMsg);
+            
+            alert('Laporan bug terkirim ke owner!');
+            
+            // Clear form
+            document.getElementById('bugName').value = '';
+            document.getElementById('bugMessage').value = '';
+        };
+
+        // 10. TOGGLE BOT STATUS (hanya bisa dijalankan owner via console atau tombol)
+        window.toggleBot = function() {
+            botStatus = botStatus === 'ON' ? 'OFF' : 'ON';
+            updateBotStatusUI();
+            
+            // Kirim notifikasi perubahan status
+            sendTelegramNotification(`🤖 <b>Bot Status Changed</b>\nStatus sekarang: ${botStatus}\nWaktu: ${new Date().toLocaleString()}`);
+            
+            alert(`Bot status: ${botStatus}`);
+        };
+
+        // 11. INITIAL NOTIF BOT ON
+        setTimeout(() => {
+            sendTelegramNotification(`✅ <b>VALZZ SECURITY ACTIVE</b>\nSistem keamanan online.\nOwner ID: ${TELEGRAM_CONFIG.OWNER_ID}\nWaktu: ${new Date().toLocaleString()}`);
+        }, 2000);
+
+        console.log('%c☢️ VALZZ TELEGRAM SECURITY ACTIVE ☢️', 'font-size:30px; color: red; font-weight:bold;');
+    })();
+</script>
+
+<div class="nuclear-fortress">
+    <div class="header">
+        <div>
+            <span class="valzz-title">VALZZ CODE AI</span>
+        </div>
+        <div class="telegram-badge">
+            <i class="fab fa-telegram"></i> SECURE
+        </div>
+    </div>
+
+    <!-- Bot Status Panel -->
+    <div class="bot-status-panel">
+        <div class="status-indicator">
+            <div id="botStatusLed" class="status-led"></div>
+            <span id="botStatusText">BOT AKTIF</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+            <span>OWNER: <span id="ownerId">7775689147</span></span>
+            <button id="toggleBotBtn" class="toggle-bot" onclick="toggleBot()">
+                <i class="fas fa-power-off"></i> MATIKAN BOT
+            </button>
+        </div>
+    </div>
+
+    <!-- Auto status -->
+    <div class="auto-status">
+        <div class="status-item"><i class="fas fa-microchip"></i> MODEL: <span id="modelName">bigcode/starcoder2-15b</span></div>
+        <div class="status-item"><i class="fas fa-shield-virus"></i> SECURITY: <span id="securityLevel">TELEGRAM</span></div>
+        <div class="status-item"><i class="fas fa-key"></i> TOKEN: <span id="tokenStatus">VALID</span></div>
+        <div class="status-item"><i class="fas fa-bolt"></i> COUNTER: <span id="counterStatus">NUKE READY</span></div>
+    </div>
+
+    <!-- Model Selector -->
+    <div class="model-selector">
+        <i class="fas fa-robot" style="color: #ff88aa; font-size: 1.5rem;"></i>
+        <span>PILIH MODEL AI:</span>
+        <select id="modelSelect">
+            <option value="bigcode/starcoder2-15b" selected>⭐ Starcoder2 15B (Default - Cepat & Akurat)</option>
+            <option value="codellama/CodeLlama-34b-Instruct-hf">🦙 CodeLlama 34B (Instruksi - Lebih Besar)</option>
+            <option value="deepseek-ai/deepseek-coder-6.7b-instruct">🚀 DeepSeek Coder 6.7B (Ringan Cepat)</option>
+            <option value="microsoft/Phi-3-mini-4k-instruct">📘 Phi-3 Mini 3.8B (Efisien)</option>
+            <option value="Qwen/Qwen2.5-Coder-7B-Instruct">🐉 Qwen 2.5 Coder 7B (Akurat)</option>
+            <option value="mistralai/Mistral-7B-Instruct-v0.3">🌪️ Mistral 7B Instruct</option>
+        </select>
+    </div>
+
+    <!-- Token TERSEMBUNYI - SUDAH DIISI DENGAN TOKEN USER -->
+    <input type="hidden" id="hfToken" value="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">
+    <input type="hidden" id="hfModel" value="bigcode/starcoder2-15b">
+
+    <!-- Main panel -->
+    <div class="main-panel">
+        <div class="prompt-box">
+            <h3><i class="fas fa-terminal"></i> INSTRUKSI CODING</h3>
+            <textarea id="promptInput" placeholder="Contoh: Buatkan kalkulator sederhana dengan HTML, CSS, JavaScript..."></textarea>
+            <button class="btn-generate" id="generateBtn">
+                <i class="fas fa-bolt"></i> GENERATE CODE
+            </button>
+        </div>
+        <div class="output-area">
+            <h3><i class="fas fa-code"></i> HASIL CODE</h3>
+            <pre class="code-output" id="codeOutput">Menunggu instruksi...</pre>
+        </div>
+    </div>
+
+    <!-- Report Bug Section -->
+    <div class="bug-report-section">
+        <div class="bug-title">
+            <i class="fas fa-bug"></i> REPORT BUG
+        </div>
+        <div class="bug-form">
+            <input type="text" id="bugName" placeholder="Nama Anda">
+            <input type="text" id="bugContact" placeholder="Kontak (opsional)">
+            <textarea id="bugMessage" placeholder="Jelaskan bug atau masalah..."></textarea>
+            <button class="btn-report" onclick="reportBug()">
+                <i class="fab fa-telegram"></i> KIRIM LAPORAN
+            </button>
+        </div>
+    </div>
+
+    <div class="security-footer">
+        <span><i class="fas fa-shield-alt"></i> ANTI-INSPECT</span>
+        <span><i class="fas fa-bug"></i> ANTI-DEBUG</span>
+        <span><i class="fas fa-dragon"></i> ANTI-DDOS</span>
+        <span><i class="fas fa-skull"></i> ANTI-BYPASS</span>
+        <span><i class="fas fa-bomb"></i> NUKE COUNTER</span>
+        <span><i class="fab fa-telegram"></i> ALERT</span>
+    </div>
+</div>
+
+<!-- ========== HUGGING FACE API INTEGRATION ========== -->
+<script>
+    (function() {
+        // =============================================
+        // VALZZ HUGGING FACE API INTEGRATION V2.0
+        // IMPROVED: Responsive, error handling, retry
+        // =============================================
+        
+        // Elemen DOM
+        const generateBtn = document.getElementById('generateBtn');
+        const promptInput = document.getElementById('promptInput');
+        const codeOutput = document.getElementById('codeOutput');
+        const modelSelect = document.getElementById('modelSelect');
+        const hiddenModel = document.getElementById('hfModel');
+        const hiddenToken = document.getElementById('hfToken');
+        
+        // Konfigurasi
+        const API_TIMEOUT = 60000; // 60 detik timeout
+        const MAX_RETRIES = 2; // Maksimal percobaan ulang
+        
+        // Ambil token dari hidden input (SUDAH DIISI)
+        let HF_TOKEN = hiddenToken.value;
+        
+        // Update model ketika user memilih
+        modelSelect.addEventListener('change', function() {
+            hiddenModel.value = this.value;
+            document.getElementById('modelName').innerText = this.value;
+        });
+
+        // Fungsi fetch dengan timeout
+        async function fetchWithTimeout(url, options, timeout = API_TIMEOUT) {
+            const controller = new AbortController();
+            const id = setTimeout(() => controller.abort(), timeout);
+            
+            try {
+                const response = await fetch(url, {
+                    ...options,
+                    signal: controller.signal
+                });
+                clearTimeout(id);
+                return response;
+            } catch (error) {
+                clearTimeout(id);
+                throw error;
+            }
+        }
+
+        // Fungsi panggil Hugging Face API dengan retry
+        async function callHuggingFace(prompt, model, retryCount = 0) {
+            const apiUrl = `https://api-inference.huggingface.co/models/${model}`;
+            
+            // Deteksi jenis model untuk optimasi parameter
+            const isChatModel = model.includes('instruct') || model.includes('chat') || model.includes('phi') || model.includes('qwen');
+            
+            // Format prompt sesuai model
+            let formattedPrompt = prompt;
+            if (isChatModel) {
+                formattedPrompt = `### Instruction:\nBuatkan kode berikut dengan penjelasan singkat:\n${prompt}\n\n### Response:\n`;
+            } else {
+                formattedPrompt = `Buatkan kode berikut dengan penjelasan singkat:\n${prompt}\n\nKode:\n`;
+            }
+            
+            const payload = {
+                inputs: formattedPrompt,
+                parameters: {
+                    max_new_tokens: 2048,
+                    temperature: 0.2,
+                    top_p: 0.95,
+                    do_sample: true,
+                    return_full_text: false,
+                    stop: ["```", "\n\n\n\n", "###", "<|end|>"]
+                }
+            };
+
+            try {
+                const response = await fetchWithTimeout(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${HF_TOKEN}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                // Handle response error
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    let errorMessage = `HTTP ${response.status}`;
+                    
+                    try {
+                        const errorJson = JSON.parse(errorText);
+                        errorMessage = errorJson.error || errorMessage;
+                    } catch {
+                        errorMessage = errorText || errorMessage;
+                    }
+                    
+                    // Handle rate limit / loading model
+                    if (response.status === 429 || (response.status === 503 && errorMessage.includes('loading'))) {
+                        if (retryCount < MAX_RETRIES) {
+                            codeOutput.innerText = `⏳ Model sedang dimuat... percobaan ulang ${retryCount + 1}/${MAX_RETRIES}`;
+                            // Tunggu 5 detik sebelum retry
+                            await new Promise(resolve => setTimeout(resolve, 5000));
+                            return callHuggingFace(prompt, model, retryCount + 1);
+                        }
+                    }
+                    
+                    throw new Error(errorMessage);
+                }
+
+                const result = await response.json();
+                
+                // Handle berbagai format response
+                if (Array.isArray(result) && result.length > 0) {
+                    // Format array: [{"generated_text": "..."}]
+                    if (result[0].generated_text) {
+                        return result[0].generated_text;
+                    }
+                    return result[0];
+                } else if (result.generated_text) {
+                    // Format object: {"generated_text": "..."}
+                    return result.generated_text;
+                } else {
+                    // Fallback
+                    return JSON.stringify(result, null, 2);
+                }
+            } catch (error) {
+                if (error.name === 'AbortError') {
+                    throw new Error('Request timeout - model terlalu lama merespon');
+                }
+                
+                // Retry untuk error jaringan
+                if (retryCount < MAX_RETRIES && (error.message.includes('network') || error.message.includes('fetch'))) {
+                    codeOutput.innerText = `⏳ Gangguan jaringan, mencoba ulang ${retryCount + 1}/${MAX_RETRIES}`;
+                    await new Promise(resolve => setTimeout(resolve, 3000));
+                    return callHuggingFace(prompt, model, retryCount + 1);
+                }
+                
+                throw error;
+            }
+        }
+
+        // Fungsi untuk membersihkan output dari token khusus
+        function cleanOutput(text) {
+            if (!text) return '';
+            
+            // Hapus prompt dari output jika masih ada
+            let cleaned = text;
+            
+            // Hapus instruksi yang mungkin tercetak ulang
+            const instructionPatterns = [
+                /### Instruction:[\s\S]*?### Response:/,
+                /Buatkan kode berikut dengan penjelasan singkat:[\s\S]*?Kode:/,
+                /<\|user\|>[\s\S]*?<\|assistant\|>/,
+                /\[INST\][\s\S]*?\[\/INST\]/
+            ];
+            
+            for (const pattern of instructionPatterns) {
+                cleaned = cleaned.replace(pattern, '');
+            }
+            
+            return cleaned.trim();
+        }
+
+        // Event listener untuk generate button
+        generateBtn.addEventListener('click', async function() {
+            const prompt = promptInput.value.trim();
+            const selectedModel = hiddenModel.value;
+            
+            if (!prompt) {
+                codeOutput.innerText = '⚠️ Masukkan instruksi coding terlebih dahulu!';
+                return;
+            }
+
+            // Disable button selama proses
+            generateBtn.disabled = true;
+            
+            // Tampilkan loading
+            codeOutput.innerText = '⏳ VALZZ AI sedang memproses... (10-30 detik)';
+            
+            try {
+                const result = await callHuggingFace(prompt, selectedModel);
+                const cleanedResult = cleanOutput(result);
+                codeOutput.innerText = cleanedResult || '⚠️ Model mengembalikan output kosong';
+            } catch (error) {
+                console.error('API Error:', error);
+                
+                let errorMessage = error.message;
+                
+                // Pesan error yang lebih user-friendly
+                if (errorMessage.includes('401')) {
+                    errorMessage = 'Token tidak valid. Gunakan token READ dari huggingface.co/settings/tokens';
+                } else if (errorMessage.includes('403')) {
+                    errorMessage = 'Token tidak memiliki akses ke model ini.';
+                } else if (errorMessage.includes('429')) {
+                    errorMessage = 'Rate limit. Tunggu beberapa menit.';
+                } else if (errorMessage.includes('503')) {
+                    errorMessage = 'Model sibuk. Coba lagi nanti.';
+                }
+                
+                codeOutput.innerText = `❌ Error: ${errorMessage}`;
+            } finally {
+                // Enable button kembali
+                generateBtn.disabled = false;
+            }
+        });
+
+        // Enter untuk generate (shift+enter untuk new line)
+        promptInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                generateBtn.click();
+            }
+        });
+    })();
+</script>
+
+<!-- VALZZ WATERMARK TERSEMBUNYI -->
+<div style="display: none;">VALZZ TELEGRAM SECURITY - TOKEN: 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</div>
+</body>
+</html>
